@@ -1,0 +1,73 @@
+Coisa
+association Descanso, RegistroTempoOnline, Disciplina,RegistroResumos
+
+---
+---
++ main(args:String[]):void
+---
+
+Descanso
+---
+- horasDescanso: int
+- numeroSemanas: int
+- descansado: boolean
+---
++ Descanso()
++ defineHorasDescanso(valor: int) : void 
++ defineNumeroSemanas(valor: int) : void
++ getStatusGeral(): String
+---
+
+RegistroTempoOnline
+---
+- nomeDisciplina: String
+- tempoInvestidoOnline: int
+- tempoEsperado: int
+---
++ RegistroTempoOnline(nomeDisciplina: String)
++ RegistroTempoOnline(nomeDisciplina: String, tempoOnlineEsperado: int)
++ adicionaTempoOnline(tempo: int) : void
++ atingiuMetaTempoOnline(): boolean
++ toString(): String
+---
+
+Disciplina
+---
+- nomeDisciplina: String
+- horasEstudo: int
+- nota1 : int
+- nota2 : int
+- nota3 : int
+- nota4 : int
+---
++ Disciplina(nomeDisciplina: String)
++ cadastraHoras(horas: int) : void
++ cadastraNotas(nota: int, valorNota: double): void
++ aprovado(): boolean
++ toString() : String
++ calculaMedia(nota1 : int, nota2 : int, nota3: int, nota4: int) : double
+---
+
+RegistroResumos
+association Resumos
+---
+- TotalResumos : Resumo[]
+- numeroDeResumos : int
+---
++ RegistroResumos(numeroDeResumos : int, ResumoNovo: Resumo)
++ adicionaResumo(tema: String,conteudo: String) : void
++ pegaResumos() : String[]
++ imprimeResumos() : String
++ contaResumos() : int
+---
+
+Resumo
+---
+- tema: String
+- conteudo: String
+---
++ Resumo(tema: String,conteudo: String)
++ getTema() : String
++ getConteudo() : String
++ toString() : String
+---
